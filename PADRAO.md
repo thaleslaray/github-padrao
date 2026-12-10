@@ -2,27 +2,54 @@
 
 Fonte única das regras. A skill `padrao-github` confere um repositório contra este arquivo. Cada regra vem com o porquê.
 
+**Exemplo de referência:** [thaleslaray/mcp-creator](https://github.com/thaleslaray/mcp-creator). Na dúvida sobre como uma seção deve ficar, abra o README dele e faça igual.
+
 ## 1. README: a ordem das seções
 
+### 1.1 O topo, centralizado
+
+Tudo dentro de `<div align="center">` (com linha em branco depois da abertura e antes do fechamento, senão o GitHub não lê o Markdown de dentro):
+
 1. **Título** (`# Nome`).
-2. **Frase em negrito** dizendo o que faz, para quem lê pela primeira vez. Porquê: a pessoa decide em 5 segundos se fica.
-3. **Selos**: de 3 a 5, só os que medem algo real (licença, versão, testado em; CI se houver). Porquê: selo de enfeite não ajuda ninguém.
-4. **Imagem ou GIF** na primeira tela, com par claro/escuro (`<picture>`). Porquê: quase todo README elogiado mostra o produto antes de explicar.
-5. **Aviso de risco** honesto, em callout (`> [!WARNING]`), quando houver risco. Porquê: quem instala precisa saber antes, não depois.
-6. **Instalar**: em até 3 passos. Para extensão, skill ou sistema, a forma é **"Instalar com um prompt"**: um bloco `text` para colar no Claude, apontando para o `INSTALL.md`. Depois, link para a instalação manual.
-7. **O que dá para fazer**: exemplos de frase ("Peça assim" / "O que acontece").
-8. **Compatibilidade**, **Segurança** (link para `SECURITY.md`), **Licença**.
+2. **Frase em negrito** dizendo o que faz e para quem. Porquê: a pessoa decide em 5 segundos se fica.
+3. **Selos**: de 3 a 5, **estáticos** do shields.io (`https://img.shields.io/badge/<rótulo>-<valor>-<cor>`), com informação real: versão, requisito (Node, macOS, Claude Desktop), protocolo, licença. Porquê: selo dinâmico de release (`img.shields.io/github/v/release/...`) aparece quebrado ("no releases found") enquanto o repositório não tem release, e selo de enfeite não ajuda ninguém. Ao mudar a versão, mude o selo junto com o CHANGELOG.
+4. **Diagrama ou imagem** do fluxo do produto, de preferência um SVG de verdade em `docs/fluxo.svg`, com `alt` que descreve o fluxo e `width` em torno de 760. Porquê: quase todo README elogiado mostra o produto antes de explicar. O SVG traz o próprio modo escuro (`@media (prefers-color-scheme: dark)` dentro do `<style>`), então não precisa de par claro/escuro. Print ou GIF também valem; nesse caso use `<picture>` com o par claro/escuro.
+
+```html
+<div align="center">
+
+# Nome
+
+**O que faz, para quem, em uma frase.**
+
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.2.3-blue)](CHANGELOG.md)
+[![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)](https://nodejs.org)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
+
+<img src="docs/fluxo.svg" alt="O que entra, o que o projeto faz e o que sai" width="760">
+
+</div>
+```
+
+### 1.2 O corpo, nesta ordem
+
+1. **Sumário** recolhido: `<details><summary>Sumário</summary>` com a lista de links das seções. Porquê: README longo fica navegável sem ocupar a primeira tela.
+2. **Por que usar**: um parágrafo com o benefício concreto (o que a pessoa ganha, não como funciona) e **3 itens** com os diferenciais. Porquê: responde "isso é para mim?" antes de pedir qualquer esforço.
+3. **Aviso de risco**, quando houver, em callout (`> [!WARNING]`). Honesto: o que pode dar errado e o que a pessoa precisa saber antes de instalar. Porquê: quem instala precisa saber antes, não depois. Extensão que usa cliente não oficial (WhatsApp, Instagram) sempre tem.
+4. **Instalação**, curta, com `> [!NOTE]` dizendo o requisito (sistema, Node, conta). Para extensão, skill ou sistema que a pessoa instala, a forma principal é **"Instalar com um prompt"**: um bloco ` ```text ` para colar no Claude, apontando para o `INSTALL.md`. Depois, a **Instalação manual**, em até 3 passos.
+5. **Uso**: exemplos de pedido em blocos ` ```text `, prontos para colar, um por bloco. Porquê: a pessoa copia e já vê funcionar.
+6. **Tabela comparando modos ou opções**, quando o projeto tem mais de um jeito de usar (destinos, planos, tipos de instalação). Linhas: roda onde, usa em, melhor para, precisa de.
+7. **Como é testado** (ou "Garantias"): o que é conferido antes de cada versão e o que isso prova, em tabela. Link para os testes.
+8. **Estrutura do repositório**: bloco ` ```text ` com as pastas principais e uma frase para cada.
+9. **Limites conhecidos**: o que não funciona ou ainda não foi testado, sem enfeitar. Porquê: honestidade evita issue e evita frustração.
+10. **Contribuindo**: link para `CONTRIBUTING.md` e `CHANGELOG.md`; segurança com link para `SECURITY.md`.
+11. **Licença**.
+
+Seções opcionais (compatibilidade, quanto custa, onde ficam os dados, desconectar) entram entre "Como é testado" e "Estrutura do repositório".
 
 Tom: português do Brasil, frases curtas, sem jargão. Escreva para leigo.
 
-Imagem na primeira tela:
-
-```html
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/demo-escuro.png">
-  <img alt="O que a imagem mostra" src="docs/imagens/demo-claro.png">
-</picture>
-```
+Os modelos prontos estão em `modelos/` (`extensao-mcp.md`, `skill.md`, `sistema-cloudflare.md`), com `{{MARCADORES}}` para trocar.
 
 ## 2. Arquivos obrigatórios
 
@@ -37,12 +64,13 @@ Imagem na primeira tela:
 | `.github/PULL_REQUEST_TEMPLATE.md` | Curto |
 | `.gitignore` | Sempre, com `.env` e `node_modules/` |
 | `INSTALL.md` | Para extensão, skill ou sistema: o guia que o agente segue no "Instalar com um prompt" |
+| `docs/fluxo.svg` | O diagrama do topo (ou a imagem que o substitui) |
 
 Porquê: é o mínimo do perfil de comunidade do GitHub, sem burocracia de projeto grande.
 
 ## 3. docs/ só se precisar
 
-Se o README passar de umas 400 linhas, mova para `docs/`, separado por tipo (Diátaxis): `tutorial/` (aprender fazendo), `passo-a-passo/` (resolver uma tarefa), `referencia/` (consultar), `explicacao/` (entender o porquê). Porquê: cada tipo de leitor procura num lugar.
+Além do `docs/fluxo.svg`: se o README passar de umas 400 linhas, mova para `docs/`, separado por tipo (Diátaxis): `tutorial/` (aprender fazendo), `passo-a-passo/` (resolver uma tarefa), `referencia/` (consultar), `explicacao/` (entender o porquê). Porquê: cada tipo de leitor procura num lugar.
 
 ## 4. Nada de dado pessoal
 
@@ -57,3 +85,4 @@ E-mail do autor nos commits = o noreply do GitHub (`28064004+thaleslaray@users.n
 - Repositório que tem lado privado (o dono usa em produção, com dado dele): a cópia pública sai **só pela skill `liberar`**. Nunca copie à mão.
 - Repositório novo nasce **privado**; vira público quando o dono disser.
 - Versão: marca `vX.Y.Z`. O workflow `.github/workflows/release.yml` confere se a marca bate com a versão do projeto, roda o build e cria a release com o texto do CHANGELOG. Porquê: a release nunca sai com versão ou notas trocadas.
+- Na mesma mudança que sobe a versão: CHANGELOG, selo de versão do README e o arquivo de versão do projeto.

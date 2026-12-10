@@ -1,50 +1,89 @@
+<div align="center">
+
 # Padrão GitHub
 
-**O modelo que todo repositório do Thales segue: README na mesma ordem, os arquivos certos e release automática.**
+**O modelo que todo repositório do Thales segue: README com a mesma cara, os arquivos certos e release automática.**
 
-[![Licença MIT](https://img.shields.io/github/license/thaleslaray/github-padrao)](LICENSE)
-[![Versão](https://img.shields.io/github/v/release/thaleslaray/github-padrao)](https://github.com/thaleslaray/github-padrao/releases/latest)
-[![Testado no macOS](https://img.shields.io/badge/testado%20no-macOS-lightgrey)](#compatibilidade)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-0.2.0-blue)](CHANGELOG.md)
+[![Template](https://img.shields.io/badge/GitHub-template-24292f)](https://github.com/thaleslaray/github-padrao/generate)
+[![Node](https://img.shields.io/badge/confer%C3%AAncia-node%20%E2%89%A518-339933)](https://nodejs.org)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/demo-escuro.svg">
-  <img alt="A conferência de um repositório: o que está no padrão e o que falta" src="docs/imagens/demo-claro.svg">
-</picture>
+<img src="docs/fluxo.svg" alt="Projeto novo usa o template; repositório existente passa pela skill padrao-github; lado privado passa pela skill liberar e vira cópia pública com release automática" width="760">
+
+</div>
+
+<details>
+<summary>Sumário</summary>
+
+- [Por que usar](#por-que-usar)
+- [Instalação](#instalação)
+- [Uso](#uso)
+- [Os três caminhos](#os-três-caminhos)
+- [Release automática](#release-automática)
+- [Como a conferência funciona](#como-a-conferência-funciona)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Limites conhecidos](#limites-conhecidos)
+- [Contribuindo](#contribuindo)
+
+</details>
+
+## Por que usar
+
+Quem chega a qualquer repositório do Thales encontra a mesma coisa no mesmo lugar: o que faz, por que usar, como
+instalar, exemplos prontos para colar e os limites ditos com honestidade. O exemplo de referência é o
+[mcp-creator](https://github.com/thaleslaray/mcp-creator).
+
+- As regras ficam num arquivo só, [PADRAO.md](PADRAO.md), cada uma com o porquê.
+- Modelos de README prontos para extensão MCP, skill e sistema na Cloudflare, com `{{MARCADORES}}` para trocar.
+- A release sai sozinha pela marca `vX.Y.Z`, e só se a versão e o CHANGELOG baterem.
+
+## Instalação
+
+**Repositório novo:** clique em **Use this template**, no alto desta página, e escolha um nome. Depois troque o
+README por um dos modelos de `modelos/`.
+
+**Repositório que já existe:** use a skill `padrao-github` no Claude Code. Ela lê as regras desta pasta em
+`~/Projetos/github-padrao`, então clone aqui:
+
+```bash
+git clone https://github.com/thaleslaray/github-padrao.git ~/Projetos/github-padrao
+```
 
 > [!NOTE]
-> As regras estão em [PADRAO.md](PADRAO.md). Este README só explica como usar.
+> A conferência roda em Node 18 ou mais novo. A release automática precisa só do GitHub Actions.
 
-## Instalar
+## Uso
 
-Há dois jeitos de usar o padrão.
-
-**Repositório novo.** Clique em **Use this template**, no alto desta página, e escolha um nome. O repositório nasce com tudo daqui. Depois troque o README por um dos modelos de `modelos/`.
-
-**Repositório que já existe.** Com a skill `padrao-github` instalada, peça ao Claude:
+Peça em linguagem normal, no Claude Code:
 
 ```text
 Confere se o meu repositório ~/Projetos/meu-repo está no padrão.
 ```
 
-O Claude mostra o que falta e só muda alguma coisa com o seu sim.
+```text
+Aplica o padrão no ~/Projetos/meu-repo, usando o modelo de skill.
+```
 
-## O que vem aqui
+```text
+Cria um repositório novo no padrão para a minha extensão do Claude Desktop.
+```
 
-| Arquivo | Para quê |
-|---|---|
-| [PADRAO.md](PADRAO.md) | As regras, com o porquê de cada uma |
-| `modelos/extensao-mcp.md` | README de extensão do Claude Desktop |
-| `modelos/skill.md` | README de skill |
-| `modelos/sistema-cloudflare.md` | README de sistema na Cloudflare |
-| `modelos/INSTALL.md` | Guia de "Instalar com um prompt" |
-| `modelos/SECURITY.md`, `CHANGELOG.md`, `CONTRIBUTING.md` | Os outros arquivos obrigatórios |
-| `.github/workflows/release.yml` | Release automática pela marca `vX.Y.Z` |
+O Claude mostra o que falta e só muda alguma coisa com o seu sim. Nada é publicado sem você pedir.
 
-Nos modelos, troque cada `{{MARCADOR}}` pelo texto do seu projeto.
+## Os três caminhos
+
+| | Projeto novo | Repositório existente | Lado privado |
+|---|---|---|---|
+| Quando | Começando do zero | Já existe, fora do padrão | O dono usa em produção, com dado dele |
+| Como | **Use this template** | Skill `padrao-github` | Skill `liberar` |
+| O que sai | Repositório no padrão | O mesmo repositório, arrumado | Cópia pública + release automática |
+| Nunca | Nascer público | Mudar sem o seu sim | Copiar à mão |
 
 ## Release automática
 
-Abra `.github/workflows/release.yml` e preencha o bloco `env`: o arquivo com a versão (ex.: `package.json`), o comando de build e os anexos. Depois:
+Abra `.github/workflows/release.yml` e preencha o bloco `env`: o arquivo com a versão (ex.: `package.json`), o
+comando de build e os anexos. Depois:
 
 ```bash
 git tag v1.2.3 && git push origin v1.2.3
@@ -52,13 +91,39 @@ git tag v1.2.3 && git push origin v1.2.3
 
 Se a marca não bater com a versão, ou o CHANGELOG não tiver a seção `## 1.2.3`, a release não sai.
 
-## Compatibilidade
+## Como a conferência funciona
 
-Testado no macOS com GitHub Actions. A conferência roda em Node 18 ou mais novo.
+A skill roda `conferir.mjs`, que só lê a pasta e sai 0 quando está tudo no padrão.
 
-## Segurança
+| Confere | O que prova |
+|---|---|
+| Arquivos | LICENSE MIT, SECURITY, CHANGELOG, CONTRIBUTING, modelos de issue e PR, `.gitignore` com `.env` |
+| Topo do README | Centralizado, título, frase em negrito, 3 a 5 selos, diagrama ou imagem |
+| Corpo do README | Sumário, "Por que usar", instalação, "Uso" com exemplo, "Limites conhecidos" |
+| Selos | Selo de release dinâmico num repositório sem nenhuma marca `v*` (aparece quebrado) |
+| CHANGELOG | Versões com data, a mais nova em cima |
+| Commits | E-mail noreply do GitHub, sem e-mail pessoal nos arquivos |
 
-Para avisar de uma falha, veja [SECURITY.md](SECURITY.md). O que mudou em cada versão está no [CHANGELOG.md](CHANGELOG.md).
+## Estrutura do repositório
+
+```text
+PADRAO.md                    as regras, com o porquê de cada uma
+modelos/                     README de extensão MCP, skill e sistema Cloudflare; INSTALL, SECURITY, CHANGELOG, CONTRIBUTING
+docs/fluxo.svg               o diagrama do topo
+.github/workflows/release.yml   release automática pela marca vX.Y.Z
+.github/ISSUE_TEMPLATE/      modelo de aviso de erro
+```
+
+## Limites conhecidos
+
+- A conferência olha a forma do README (seções e blocos), não a qualidade do texto.
+- O selo de release só é cobrado pelas marcas locais; não consulta o GitHub.
+- Testado só no macOS.
+
+## Contribuindo
+
+Veja [CONTRIBUTING.md](CONTRIBUTING.md). Mudanças estão em [CHANGELOG.md](CHANGELOG.md). Para avisar de uma falha
+de segurança, veja [SECURITY.md](SECURITY.md).
 
 ## Licença
 

@@ -1,17 +1,45 @@
+<div align="center">
+
 # {{NOME}}
 
 **{{O_QUE_FAZ_EM_UMA_FRASE}}**
 
-[![Licença MIT](https://img.shields.io/github/license/thaleslaray/{{REPO}})](LICENSE)
-[![Versão](https://img.shields.io/github/v/release/thaleslaray/{{REPO}})](https://github.com/thaleslaray/{{REPO}}/releases/latest)
-[![Testado no Claude Code](https://img.shields.io/badge/testado%20no-Claude%20Code-lightgrey)](#compatibilidade)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-{{VERSAO}}-blue)](CHANGELOG.md)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-d97757)](#instalação-manual)
+[![Sistemas](https://img.shields.io/badge/testado%20no-{{SISTEMAS_SELO}}-lightgrey)](#compatibilidade)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/imagens/demo-escuro.png">
-  <img alt="{{O_QUE_A_IMAGEM_MOSTRA}}" src="docs/imagens/demo-claro.png">
-</picture>
+<img src="docs/fluxo.svg" alt="{{O_QUE_O_DIAGRAMA_MOSTRA}}" width="760">
+
+</div>
+
+<details>
+<summary>Sumário</summary>
+
+- [Por que usar](#por-que-usar)
+- [Aviso de risco](#aviso-de-risco)
+- [Instalar com um prompt](#instalar-com-um-prompt)
+- [Uso](#uso)
+- [Como é testado](#como-é-testado)
+- [Compatibilidade](#compatibilidade)
+- [Instalação manual](#instalação-manual)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Limites conhecidos](#limites-conhecidos)
+- [Contribuindo](#contribuindo)
+
+</details>
+
+## Por que usar
+
+{{BENEFICIO_CONCRETO_EM_UM_PARAGRAFO}}
+
+- {{DIFERENCIAL_1}}
+- {{DIFERENCIAL_2}}
+- {{DIFERENCIAL_3}}
 
 ## Aviso de risco
+
+<!-- Só se houver risco real; senão apague esta seção e o link do sumário. -->
 
 > [!WARNING]
 > {{RISCO_HONESTO}}
@@ -26,27 +54,75 @@ https://raw.githubusercontent.com/thaleslaray/{{REPO}}/main/INSTALL.md
 Leia o guia inteiro antes de rodar qualquer comando e me diga o que vai fazer.
 ```
 
-> Prefere fazer à mão? Veja [Instalação manual](#instalação-manual).
+> [!NOTE]
+> Precisa do Claude Code ou do Claude Desktop (aba Code). {{OUTRO_REQUISITO}} Prefere fazer à mão? Veja [Instalação manual](#instalação-manual).
 
-## O que dá para fazer
+## Uso
 
-| Peça assim | O que a skill faz |
+Peça em linguagem normal, no Claude Code ou na aba Code do Claude Desktop:
+
+```text
+{{PEDIDO_1}}
+```
+
+```text
+{{PEDIDO_2}}
+```
+
+```text
+{{PEDIDO_3}}
+```
+
+{{QUANDO_A_SKILL_PERGUNTA_ANTES: o que ela pergunta se você não disser.}}
+
+<!-- Se houver mais de um modo (ex.: só leitura e com envio), coloque aqui a tabela:
+| | {{MODO_A}} | {{MODO_B}} |
+|---|---|---|
+| O que faz | | |
+| Melhor para | | |
+| Precisa de | | |
+-->
+
+## Como é testado
+
+| Teste | O que prova |
 |---|---|
-| "{{FRASE_1}}" | {{ACAO_1}} |
-| "{{FRASE_2}}" | {{ACAO_2}} |
+| {{TESTE_1}} | {{O_QUE_PROVA_1}} |
+| {{TESTE_2}} | {{O_QUE_PROVA_2}} |
 
-## Instalação manual
-
-1. Baixe `{{SKILL}}.skill` da [última versão](https://github.com/thaleslaray/{{REPO}}/releases/latest).
-2. No Claude Desktop: **Configurações > Capacidades > Skills > Enviar skill**. No Claude Code: descompacte em `~/.claude/skills/{{SKILL}}/`.
+Os testes ficam em [`{{PASTA_DOS_TESTES}}`]({{PASTA_DOS_TESTES}}).
 
 ## Compatibilidade
 
-Claude Code e Claude Desktop.
+Claude Code e Claude Desktop, no {{SISTEMAS}}.
 
-## Segurança
+## Instalação manual
 
-Para avisar de uma falha, veja [SECURITY.md](SECURITY.md). O que mudou em cada versão está no [CHANGELOG.md](CHANGELOG.md).
+```bash
+git clone https://github.com/thaleslaray/{{REPO}}.git ~/.claude/skills/{{SKILL}}
+```
+
+Abra o Claude Code de novo: a skill aparece como `{{SKILL}}`. Para atualizar: `git -C ~/.claude/skills/{{SKILL}} pull`. No Claude Desktop sem terminal: baixe `{{SKILL}}.skill` da [última versão](https://github.com/thaleslaray/{{REPO}}/releases/latest) e envie em **Configurações > Capacidades > Skills**.
+
+## Estrutura do repositório
+
+```text
+SKILL.md             instruções que o Claude segue
+references/          leitura sob demanda
+scripts/             scripts que a skill roda
+{{PASTA_1}}          {{PARA_QUE_SERVE_1}}
+{{PASTA_2}}          {{PARA_QUE_SERVE_2}}
+INSTALL.md           guia que o agente segue no "Instalar com um prompt"
+```
+
+## Limites conhecidos
+
+- {{LIMITE_1}}
+- {{LIMITE_2}}
+
+## Contribuindo
+
+Veja [CONTRIBUTING.md](CONTRIBUTING.md). Mudanças estão em [CHANGELOG.md](CHANGELOG.md). Para avisar de uma falha de segurança, veja [SECURITY.md](SECURITY.md).
 
 ## Licença
 
