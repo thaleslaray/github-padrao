@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="titulo desc">
+<title id="titulo">Padrão GitHub: todo repositório com a mesma cara.</title>
+<desc id="desc">Projeto novo usa o template e repositório existente passa pela skill padrao-github: os dois viram repositório no padrão. O lado privado passa pela skill liberar e vira cópia pública.</desc>
+<defs>
+<marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" class="ponta"/></marker>
+<linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="g1"/><stop offset="1" class="g2"/></linearGradient>
+</defs>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.cartao{fill:url(#fundo);stroke:#cfdcd3}.g1{stop-color:#effaf2}.g2{stop-color:#ffffff}
+.fraco{fill:#59636e}.destaque{fill:#1a7f37}
+.caixa{fill:#ffffff;stroke:#d0d7de;stroke-width:1.5}.meio{fill:#ffffff;stroke:#1a7f37;stroke-width:1.5}
+.fim{fill:#1a7f37}.claro{fill:#ffffff}
+.etiqueta{fill:#eaf5ed;stroke:#cfe3d5}
+.fio{fill:none;stroke:#7fb08d;stroke-width:1.8}.ponta{fill:#7fb08d}
+.ponto{fill:#1a7f37}
+@media (prefers-color-scheme:dark){
+text{fill:#e6edf3}
+.cartao{stroke:#26392d}.g1{stop-color:#10231a}.g2{stop-color:#0d1117}
+.fraco{fill:#9198a1}.destaque{fill:#56d364}
+.caixa{fill:#161b22;stroke:#30363d}.meio{fill:#161b22;stroke:#3fb950}
+.fim{fill:#238636}.claro{fill:#ffffff}
+.etiqueta{fill:#14261b;stroke:#26402f}
+.fio{stroke:#3b6b4a}.ponta{fill:#3b6b4a}
+.ponto{fill:#7ee787}
+}
+@media (prefers-reduced-motion:reduce){.ponto{display:none}}
+</style>
+<rect class="cartao" x="16" y="16" width="1248" height="348" rx="18" stroke-width="1.5"/>
+
+<text x="56" y="72" font-size="14" class="mono fraco">v0.2.0 · template · skill · MIT</text>
+<text x="52" y="152" font-size="76" font-weight="700" letter-spacing="-2.5">Padrão GitHub</text>
+<text x="56" y="202" font-size="25">todo repositório <tspan class="destaque">com a mesma cara.</tspan></text>
+<text x="56" y="236" font-size="17" class="fraco">README na mesma ordem, os arquivos certos e release automática.</text>
+
+<text x="56" y="286" font-size="13" class="mono fraco">o que todo repositório tem</text>
+<g font-size="14" text-anchor="middle">
+<rect class="etiqueta" x="56" y="300" width="88" height="34" rx="17"/><text x="100" y="322">README</text>
+<rect class="etiqueta" x="154" y="300" width="88" height="34" rx="17"/><text x="198" y="322">LICENSE</text>
+<rect class="etiqueta" x="252" y="300" width="98" height="34" rx="17"/><text x="301" y="322">SECURITY</text>
+<rect class="etiqueta" x="360" y="300" width="114" height="34" rx="17"/><text x="417" y="322">CHANGELOG</text>
+<rect class="etiqueta" x="484" y="300" width="140" height="34" rx="17"/><text x="554" y="322">CONTRIBUTING</text>
+</g>
+
+<path class="fio" d="M828 92H864" marker-end="url(#seta)"/>
+<path class="fio" d="M828 182H864" marker-end="url(#seta)"/>
+<path class="fio" d="M828 288H864" marker-end="url(#seta)"/>
+<path class="fio" d="M1022 92C1044 92 1040 137 1062 137" marker-end="url(#seta)"/>
+<path class="fio" d="M1022 182C1044 182 1040 137 1062 137" marker-end="url(#seta)"/>
+<path class="fio" d="M1022 288H1062" marker-end="url(#seta)"/>
+
+<!-- Uma bolinha por caminho, uma de cada vez. Ficam antes das caixas para passar por trás delas. -->
+<circle class="ponto" r="5" opacity="0">
+<animateMotion dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.33;1" path="M820 92H1022C1044 92 1040 137 1062 137H1072"/>
+<animate attributeName="opacity" dur="6s" begin="0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.32;0.33;1"/>
+</circle>
+<circle class="ponto" r="5" opacity="0">
+<animateMotion dur="6s" begin="2s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.33;1" path="M820 182H1022C1044 182 1040 137 1062 137H1072"/>
+<animate attributeName="opacity" dur="6s" begin="2s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.32;0.33;1"/>
+</circle>
+<circle class="ponto" r="5" opacity="0">
+<animateMotion dur="6s" begin="4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.33;1" path="M820 288H1072"/>
+<animate attributeName="opacity" dur="6s" begin="4s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.32;0.33;1"/>
+</circle>
+
+<g text-anchor="middle">
+<rect class="caixa" x="688" y="64" width="140" height="56" rx="10"/>
+<text x="758" y="89" font-size="16">Projeto novo</text><text x="758" y="108" font-size="12" class="fraco">nasce privado</text>
+<rect class="caixa" x="688" y="154" width="140" height="56" rx="10"/>
+<text x="758" y="179" font-size="16">Repo existente</text><text x="758" y="198" font-size="12" class="fraco">fora do padrão</text>
+<rect class="caixa" x="688" y="260" width="140" height="56" rx="10"/>
+<text x="758" y="285" font-size="16">Lado privado</text><text x="758" y="304" font-size="12" class="fraco">em produção</text>
+
+<rect class="meio" x="866" y="70" width="156" height="44" rx="22"/><text x="944" y="97" font-size="15">template</text>
+<rect class="meio" x="866" y="160" width="156" height="44" rx="22"/><text x="944" y="187" font-size="15">padrao-github</text>
+<rect class="meio" x="866" y="266" width="156" height="44" rx="22"/><text x="944" y="293" font-size="15">liberar</text>
+
+<rect class="fim" x="1064" y="105" width="170" height="64" rx="12"/>
+<text x="1149" y="133" font-size="17" font-weight="600" class="claro">No padrão</text><text x="1149" y="153" font-size="12" class="claro">release automática</text>
+<rect class="fim" x="1064" y="256" width="170" height="64" rx="12"/>
+<text x="1149" y="284" font-size="17" font-weight="600" class="claro">Cópia pública</text><text x="1149" y="304" font-size="12" class="claro">sem o que é pessoal</text>
+</g>
+</svg>

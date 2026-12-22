@@ -10,10 +10,10 @@ Fonte única das regras. A skill `padrao-github` confere um repositório contra 
 
 Tudo dentro de `<div align="center">` (com linha em branco depois da abertura e antes do fechamento, senão o GitHub não lê o Markdown de dentro):
 
-1. **Título** (`# Nome`).
+1. **Título** (`# Nome`), ou o **banner** `docs/banner.svg` no lugar dele, com `width="100%"`. O `alt` do banner é `Nome: frase`, e o `<title>` do SVG começa com o mesmo `Nome:`. Porquê: com o nome só no desenho, leitor de tela e busca dependem do `alt` para saber que projeto é.
 2. **Frase em negrito** dizendo o que faz e para quem. Porquê: a pessoa decide em 5 segundos se fica.
 3. **Selos**: de 3 a 5, **estáticos** do shields.io (`https://img.shields.io/badge/<rótulo>-<valor>-<cor>`), com informação real: versão, requisito (Node, macOS, Claude Desktop), protocolo, licença. Porquê: selo dinâmico de release (`img.shields.io/github/v/release/...`) aparece quebrado ("no releases found") enquanto o repositório não tem release, e selo de enfeite não ajuda ninguém. Ao mudar a versão, mude o selo junto com o CHANGELOG.
-4. **Diagrama ou imagem** do fluxo do produto, de preferência um SVG de verdade em `docs/fluxo.svg`, com `alt` que descreve o fluxo e `width` em torno de 760. Porquê: quase todo README elogiado mostra o produto antes de explicar. O SVG traz o próprio modo escuro (`@media (prefers-color-scheme: dark)` dentro do `<style>`), então não precisa de par claro/escuro. Print ou GIF também valem; nesse caso use `<picture>` com o par claro/escuro.
+4. **Diagrama ou imagem** do fluxo do produto, de preferência um SVG de verdade em `docs/fluxo.svg`, com `alt` que descreve o fluxo e `width` em torno de 760. Porquê: quase todo README elogiado mostra o produto antes de explicar. O SVG traz o próprio modo escuro (`@media (prefers-color-scheme: dark)` dentro do `<style>`), então não precisa de par claro/escuro. Print ou GIF também valem; nesse caso use `<picture>` com o par claro/escuro. Se o topo abre com o banner, e ele já mostra o fluxo, este item está cumprido.
 
 ```html
 <div align="center">
@@ -64,7 +64,7 @@ Os modelos prontos estão em `modelos/` (`extensao-mcp.md`, `skill.md`, `sistema
 | `.github/PULL_REQUEST_TEMPLATE.md` | Curto |
 | `.gitignore` | Sempre, com `.env` e `node_modules/` |
 | `INSTALL.md` | Para extensão, skill ou sistema: o guia que o agente segue no "Instalar com um prompt" |
-| `docs/fluxo.svg` | O diagrama do topo (ou a imagem que o substitui) |
+| `docs/fluxo.svg` | O diagrama do topo (ou a imagem que o substitui, como `docs/banner.svg`) |
 
 Porquê: é o mínimo do perfil de comunidade do GitHub, sem burocracia de projeto grande.
 
