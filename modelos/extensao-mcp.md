@@ -1,6 +1,6 @@
 <div align="center">
 
-# {{NOME}}
+<img src="docs/banner.svg" alt="{{NOME}}: {{FRASE_CURTA}} {{O_QUE_O_FLUXO_MOSTRA}}" width="100%">
 
 **{{O_QUE_FAZ_EM_UMA_FRASE}}**
 
@@ -8,8 +8,6 @@
 [![Claude Desktop](https://img.shields.io/badge/Claude%20Desktop-extens%C3%A3o%20.mcpb-d97757)](#instalação-manual)
 [![Sistemas](https://img.shields.io/badge/testado%20no-{{SISTEMAS_SELO}}-lightgrey)](#compatibilidade)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
-
-<img src="docs/fluxo.svg" alt="{{O_QUE_O_DIAGRAMA_MOSTRA}}" width="760">
 
 </div>
 

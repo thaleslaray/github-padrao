@@ -1,6 +1,6 @@
 <div align="center">
 
-# Padrão GitHub
+<img src="docs/banner.svg" alt="Padrão GitHub: todo repositório com a mesma cara. Projeto novo usa o template e repositório existente passa pela skill padrao-github: os dois ficam no padrão. O lado privado passa pela skill liberar e vira cópia pública." width="100%">
 
 **O modelo que todo repositório do Thales segue: README com a mesma cara, os arquivos certos e release automática.**
 
@@ -8,8 +8,6 @@
 [![Template](https://img.shields.io/badge/GitHub-template-24292f)](https://github.com/thaleslaray/github-padrao/generate)
 [![Node](https://img.shields.io/badge/confer%C3%AAncia-node%20%E2%89%A518-339933)](https://nodejs.org)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
-
-<img src="docs/fluxo.svg" alt="Projeto novo usa o template; repositório existente passa pela skill padrao-github; lado privado passa pela skill liberar e vira cópia pública com release automática" width="760">
 
 </div>
 
@@ -98,7 +96,7 @@ A skill roda `conferir.mjs`, que só lê a pasta e sai 0 quando está tudo no pa
 | Confere | O que prova |
 |---|---|
 | Arquivos | LICENSE MIT, SECURITY, CHANGELOG, CONTRIBUTING, modelos de issue e PR, `.gitignore` com `.env` |
-| Topo do README | Centralizado, título, frase em negrito, 3 a 5 selos, diagrama ou imagem |
+| Topo do README | Centralizado, banner animado (com claro, escuro e respeito a quem pede menos movimento), frase em negrito, 3 a 5 selos |
 | Corpo do README | Sumário, "Por que usar", instalação, "Uso" com exemplo, "Limites conhecidos" |
 | Selos | Selo de release dinâmico num repositório sem nenhuma marca `v*` (aparece quebrado) |
 | CHANGELOG | Versões com data, a mais nova em cima |
@@ -109,7 +107,8 @@ A skill roda `conferir.mjs`, que só lê a pasta e sai 0 quando está tudo no pa
 ```text
 PADRAO.md                    as regras, com o porquê de cada uma
 modelos/                     README de extensão MCP, skill e sistema Cloudflare; INSTALL, SECURITY, CHANGELOG, CONTRIBUTING
-docs/fluxo.svg               o diagrama do topo
+docs/banner.svg              o banner animado do topo, base para os outros repositórios
+docs/fluxo.svg               exemplo de diagrama parado, para usar no meio do texto
 .github/workflows/release.yml   release automática pela marca vX.Y.Z
 .github/ISSUE_TEMPLATE/      modelo de aviso de erro
 ```

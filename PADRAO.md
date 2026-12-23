@@ -2,7 +2,7 @@
 
 Fonte única das regras. A skill `padrao-github` confere um repositório contra este arquivo. Cada regra vem com o porquê.
 
-**Exemplo de referência:** [thaleslaray/mcp-creator](https://github.com/thaleslaray/mcp-creator). Na dúvida sobre como uma seção deve ficar, abra o README dele e faça igual.
+**Exemplo de referência:** [thaleslaray/mcp-creator](https://github.com/thaleslaray/mcp-creator). Na dúvida sobre como uma seção deve ficar, abra o README dele e faça igual. Para o topo, o exemplo é o README deste repositório, que já tem o banner animado.
 
 ## 1. README: a ordem das seções
 
@@ -10,23 +10,27 @@ Fonte única das regras. A skill `padrao-github` confere um repositório contra 
 
 Tudo dentro de `<div align="center">` (com linha em branco depois da abertura e antes do fechamento, senão o GitHub não lê o Markdown de dentro):
 
-1. **Título** (`# Nome`).
+1. **Banner animado** `docs/banner.svg`, com `width="100%"`, no lugar do título em texto. Ele traz o nome, a frase curta e o fluxo do produto (o que entra, o que o projeto faz, o que sai), com bolinhas correndo pelos caminhos. Base para copiar: o `docs/banner.svg` deste repositório. Porquê: mostra o produto funcionando antes de explicar, e dá a mesma cara a todos os repositórios. Regras do arquivo:
+   - A animação fica dentro do próprio SVG (`<animateMotion>`, `<animate>` ou `@keyframes`), sem script. Porquê: o GitHub mostra o SVG como imagem, e script não roda.
+   - Claro e escuro com `@media (prefers-color-scheme:dark)`, e a animação some com `@media (prefers-reduced-motion:reduce)`. Porquê: movimento incomoda, e até faz mal, a parte das pessoas. Limite: dentro de `<img>`, como no README, o Chromium ignorou o `prefers-reduced-motion` no nosso teste (23/12/2026); por isso o movimento é sempre pequeno e lento, sem piscar.
+   - Parado, o desenho continua completo: a animação só acrescenta.
+   - O `alt` é `Nome: frase`, e o `<title>` do SVG começa com o mesmo `Nome:`. Porquê: com o nome só no desenho, leitor de tela e busca dependem do `alt` para saber que projeto é.
+   - Sem número de versão no desenho. Porquê: a versão já está no selo, e seria mais um lugar para esquecer de mudar.
 2. **Frase em negrito** dizendo o que faz e para quem. Porquê: a pessoa decide em 5 segundos se fica.
 3. **Selos**: de 3 a 5, **estáticos** do shields.io (`https://img.shields.io/badge/<rótulo>-<valor>-<cor>`), com informação real: versão, requisito (Node, macOS, Claude Desktop), protocolo, licença. Porquê: selo dinâmico de release (`img.shields.io/github/v/release/...`) aparece quebrado ("no releases found") enquanto o repositório não tem release, e selo de enfeite não ajuda ninguém. Ao mudar a versão, mude o selo junto com o CHANGELOG.
-4. **Diagrama ou imagem** do fluxo do produto, de preferência um SVG de verdade em `docs/fluxo.svg`, com `alt` que descreve o fluxo e `width` em torno de 760. Porquê: quase todo README elogiado mostra o produto antes de explicar. O SVG traz o próprio modo escuro (`@media (prefers-color-scheme: dark)` dentro do `<style>`), então não precisa de par claro/escuro. Print ou GIF também valem; nesse caso use `<picture>` com o par claro/escuro.
+
+O banner já mostra o fluxo, então o topo não precisa de outro diagrama. Print ou GIF do produto pode entrar depois dos selos; nesse caso use `<picture>` com o par claro/escuro.
 
 ```html
 <div align="center">
 
-# Nome
+<img src="docs/banner.svg" alt="Nome: frase curta. O que entra, o que o projeto faz e o que sai." width="100%">
 
 **O que faz, para quem, em uma frase.**
 
 [![Versão](https://img.shields.io/badge/vers%C3%A3o-1.2.3-blue)](CHANGELOG.md)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)](https://nodejs.org)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
-
-<img src="docs/fluxo.svg" alt="O que entra, o que o projeto faz e o que sai" width="760">
 
 </div>
 ```
@@ -64,13 +68,13 @@ Os modelos prontos estão em `modelos/` (`extensao-mcp.md`, `skill.md`, `sistema
 | `.github/PULL_REQUEST_TEMPLATE.md` | Curto |
 | `.gitignore` | Sempre, com `.env` e `node_modules/` |
 | `INSTALL.md` | Para extensão, skill ou sistema: o guia que o agente segue no "Instalar com um prompt" |
-| `docs/fluxo.svg` | O diagrama do topo (ou a imagem que o substitui) |
+| `docs/banner.svg` | O banner animado do topo |
 
 Porquê: é o mínimo do perfil de comunidade do GitHub, sem burocracia de projeto grande.
 
 ## 3. docs/ só se precisar
 
-Além do `docs/fluxo.svg`: se o README passar de umas 400 linhas, mova para `docs/`, separado por tipo (Diátaxis): `tutorial/` (aprender fazendo), `passo-a-passo/` (resolver uma tarefa), `referencia/` (consultar), `explicacao/` (entender o porquê). Porquê: cada tipo de leitor procura num lugar.
+Além do `docs/banner.svg`: se o README passar de umas 400 linhas, mova para `docs/`, separado por tipo (Diátaxis): `tutorial/` (aprender fazendo), `passo-a-passo/` (resolver uma tarefa), `referencia/` (consultar), `explicacao/` (entender o porquê). Porquê: cada tipo de leitor procura num lugar.
 
 ## 4. Nada de dado pessoal
 
