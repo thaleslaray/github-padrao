@@ -1,6 +1,6 @@
 <div align="center">
 
-# {{NOME}}
+<img src="docs/banner.svg" alt="{{NOME}}: {{FRASE_CURTA}} {{O_QUE_O_FLUXO_MOSTRA}}" width="100%">
 
 **{{O_QUE_FAZ_EM_UMA_FRASE}}**
 
@@ -8,8 +8,6 @@
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020)](https://developers.cloudflare.com/workers/)
 [![Node](https://img.shields.io/badge/node-%E2%89%A5{{NODE}}-339933)](https://nodejs.org)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
-
-<img src="docs/fluxo.svg" alt="{{O_QUE_O_DIAGRAMA_MOSTRA}}" width="760">
 
 </div>
 

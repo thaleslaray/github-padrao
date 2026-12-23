@@ -29,7 +29,7 @@ text{fill:#e6edf3}
 </style>
 <rect class="cartao" x="16" y="16" width="1248" height="348" rx="18" stroke-width="1.5"/>
 
-<text x="56" y="72" font-size="14" class="mono fraco">v0.2.0 · template · skill · MIT</text>
+<text x="56" y="72" font-size="14" class="mono fraco">template · skill · MIT</text>
 <text x="52" y="152" font-size="76" font-weight="700" letter-spacing="-2.5">Padrão GitHub</text>
 <text x="56" y="202" font-size="25">todo repositório <tspan class="destaque">com a mesma cara.</tspan></text>
 <text x="56" y="236" font-size="17" class="fraco">README na mesma ordem, os arquivos certos e release automática.</text>

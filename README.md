@@ -96,7 +96,7 @@ A skill roda `conferir.mjs`, que só lê a pasta e sai 0 quando está tudo no pa
 | Confere | O que prova |
 |---|---|
 | Arquivos | LICENSE MIT, SECURITY, CHANGELOG, CONTRIBUTING, modelos de issue e PR, `.gitignore` com `.env` |
-| Topo do README | Centralizado, título (em texto ou no banner), frase em negrito, 3 a 5 selos, diagrama ou imagem |
+| Topo do README | Centralizado, banner animado (com claro, escuro e respeito a quem pede menos movimento), frase em negrito, 3 a 5 selos |
 | Corpo do README | Sumário, "Por que usar", instalação, "Uso" com exemplo, "Limites conhecidos" |
 | Selos | Selo de release dinâmico num repositório sem nenhuma marca `v*` (aparece quebrado) |
 | CHANGELOG | Versões com data, a mais nova em cima |
@@ -107,8 +107,8 @@ A skill roda `conferir.mjs`, que só lê a pasta e sai 0 quando está tudo no pa
 ```text
 PADRAO.md                    as regras, com o porquê de cada uma
 modelos/                     README de extensão MCP, skill e sistema Cloudflare; INSTALL, SECURITY, CHANGELOG, CONTRIBUTING
-docs/banner.svg              o banner animado do topo
-docs/fluxo.svg               o diagrama de exemplo para os outros repositórios
+docs/banner.svg              o banner animado do topo, base para os outros repositórios
+docs/fluxo.svg               exemplo de diagrama parado, para usar no meio do texto
 .github/workflows/release.yml   release automática pela marca vX.Y.Z
 .github/ISSUE_TEMPLATE/      modelo de aviso de erro
 ```
